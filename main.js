@@ -4373,43 +4373,6 @@ function _Browser_load(url)
 
 
 
-var _Bitwise_and = F2(function(a, b)
-{
-	return a & b;
-});
-
-var _Bitwise_or = F2(function(a, b)
-{
-	return a | b;
-});
-
-var _Bitwise_xor = F2(function(a, b)
-{
-	return a ^ b;
-});
-
-function _Bitwise_complement(a)
-{
-	return ~a;
-};
-
-var _Bitwise_shiftLeftBy = F2(function(offset, a)
-{
-	return a << offset;
-});
-
-var _Bitwise_shiftRightBy = F2(function(offset, a)
-{
-	return a >> offset;
-});
-
-var _Bitwise_shiftRightZfBy = F2(function(offset, a)
-{
-	return a >>> offset;
-});
-
-
-
 function _Time_now(millisToPosix)
 {
 	return _Scheduler_binding(function(callback)
@@ -5242,31 +5205,278 @@ var $elm$core$Task$perform = F2(
 				A2($elm$core$Task$map, toMessage, task)));
 	});
 var $elm$browser$Browser$element = _Browser_element;
-var $author$project$Main$SetNewGoal = function (a) {
-	return {$: 'SetNewGoal', a: a};
+var $elm$core$Platform$Cmd$batch = _Platform_batch;
+var $elm$core$Platform$Cmd$none = $elm$core$Platform$Cmd$batch(_List_Nil);
+var $author$project$Main$initialModel = function (_v0) {
+	return _Utils_Tuple2(
+		{time: 0},
+		$elm$core$Platform$Cmd$none);
 };
-var $elm$random$Random$Generate = function (a) {
-	return {$: 'Generate', a: a};
+var $elm$json$Json$Decode$int = _Json_decodeInt;
+var $author$project$Main$Tick = function (a) {
+	return {$: 'Tick', a: a};
 };
-var $elm$random$Random$Seed = F2(
+var $elm$time$Time$Every = F2(
 	function (a, b) {
-		return {$: 'Seed', a: a, b: b};
+		return {$: 'Every', a: a, b: b};
 	});
-var $elm$core$Bitwise$shiftRightZfBy = _Bitwise_shiftRightZfBy;
-var $elm$random$Random$next = function (_v0) {
-	var state0 = _v0.a;
-	var incr = _v0.b;
-	return A2($elm$random$Random$Seed, ((state0 * 1664525) + incr) >>> 0, incr);
-};
-var $elm$random$Random$initialSeed = function (x) {
-	var _v0 = $elm$random$Random$next(
-		A2($elm$random$Random$Seed, 0, 1013904223));
-	var state1 = _v0.a;
-	var incr = _v0.b;
-	var state2 = (state1 + x) >>> 0;
-	return $elm$random$Random$next(
-		A2($elm$random$Random$Seed, state2, incr));
-};
+var $elm$time$Time$State = F2(
+	function (taggers, processes) {
+		return {processes: processes, taggers: taggers};
+	});
+var $elm$core$Dict$RBEmpty_elm_builtin = {$: 'RBEmpty_elm_builtin'};
+var $elm$core$Dict$empty = $elm$core$Dict$RBEmpty_elm_builtin;
+var $elm$time$Time$init = $elm$core$Task$succeed(
+	A2($elm$time$Time$State, $elm$core$Dict$empty, $elm$core$Dict$empty));
+var $elm$core$Basics$compare = _Utils_compare;
+var $elm$core$Dict$get = F2(
+	function (targetKey, dict) {
+		get:
+		while (true) {
+			if (dict.$ === 'RBEmpty_elm_builtin') {
+				return $elm$core$Maybe$Nothing;
+			} else {
+				var key = dict.b;
+				var value = dict.c;
+				var left = dict.d;
+				var right = dict.e;
+				var _v1 = A2($elm$core$Basics$compare, targetKey, key);
+				switch (_v1.$) {
+					case 'LT':
+						var $temp$targetKey = targetKey,
+							$temp$dict = left;
+						targetKey = $temp$targetKey;
+						dict = $temp$dict;
+						continue get;
+					case 'EQ':
+						return $elm$core$Maybe$Just(value);
+					default:
+						var $temp$targetKey = targetKey,
+							$temp$dict = right;
+						targetKey = $temp$targetKey;
+						dict = $temp$dict;
+						continue get;
+				}
+			}
+		}
+	});
+var $elm$core$Dict$Black = {$: 'Black'};
+var $elm$core$Dict$RBNode_elm_builtin = F5(
+	function (a, b, c, d, e) {
+		return {$: 'RBNode_elm_builtin', a: a, b: b, c: c, d: d, e: e};
+	});
+var $elm$core$Dict$Red = {$: 'Red'};
+var $elm$core$Dict$balance = F5(
+	function (color, key, value, left, right) {
+		if ((right.$ === 'RBNode_elm_builtin') && (right.a.$ === 'Red')) {
+			var _v1 = right.a;
+			var rK = right.b;
+			var rV = right.c;
+			var rLeft = right.d;
+			var rRight = right.e;
+			if ((left.$ === 'RBNode_elm_builtin') && (left.a.$ === 'Red')) {
+				var _v3 = left.a;
+				var lK = left.b;
+				var lV = left.c;
+				var lLeft = left.d;
+				var lRight = left.e;
+				return A5(
+					$elm$core$Dict$RBNode_elm_builtin,
+					$elm$core$Dict$Red,
+					key,
+					value,
+					A5($elm$core$Dict$RBNode_elm_builtin, $elm$core$Dict$Black, lK, lV, lLeft, lRight),
+					A5($elm$core$Dict$RBNode_elm_builtin, $elm$core$Dict$Black, rK, rV, rLeft, rRight));
+			} else {
+				return A5(
+					$elm$core$Dict$RBNode_elm_builtin,
+					color,
+					rK,
+					rV,
+					A5($elm$core$Dict$RBNode_elm_builtin, $elm$core$Dict$Red, key, value, left, rLeft),
+					rRight);
+			}
+		} else {
+			if ((((left.$ === 'RBNode_elm_builtin') && (left.a.$ === 'Red')) && (left.d.$ === 'RBNode_elm_builtin')) && (left.d.a.$ === 'Red')) {
+				var _v5 = left.a;
+				var lK = left.b;
+				var lV = left.c;
+				var _v6 = left.d;
+				var _v7 = _v6.a;
+				var llK = _v6.b;
+				var llV = _v6.c;
+				var llLeft = _v6.d;
+				var llRight = _v6.e;
+				var lRight = left.e;
+				return A5(
+					$elm$core$Dict$RBNode_elm_builtin,
+					$elm$core$Dict$Red,
+					lK,
+					lV,
+					A5($elm$core$Dict$RBNode_elm_builtin, $elm$core$Dict$Black, llK, llV, llLeft, llRight),
+					A5($elm$core$Dict$RBNode_elm_builtin, $elm$core$Dict$Black, key, value, lRight, right));
+			} else {
+				return A5($elm$core$Dict$RBNode_elm_builtin, color, key, value, left, right);
+			}
+		}
+	});
+var $elm$core$Dict$insertHelp = F3(
+	function (key, value, dict) {
+		if (dict.$ === 'RBEmpty_elm_builtin') {
+			return A5($elm$core$Dict$RBNode_elm_builtin, $elm$core$Dict$Red, key, value, $elm$core$Dict$RBEmpty_elm_builtin, $elm$core$Dict$RBEmpty_elm_builtin);
+		} else {
+			var nColor = dict.a;
+			var nKey = dict.b;
+			var nValue = dict.c;
+			var nLeft = dict.d;
+			var nRight = dict.e;
+			var _v1 = A2($elm$core$Basics$compare, key, nKey);
+			switch (_v1.$) {
+				case 'LT':
+					return A5(
+						$elm$core$Dict$balance,
+						nColor,
+						nKey,
+						nValue,
+						A3($elm$core$Dict$insertHelp, key, value, nLeft),
+						nRight);
+				case 'EQ':
+					return A5($elm$core$Dict$RBNode_elm_builtin, nColor, nKey, value, nLeft, nRight);
+				default:
+					return A5(
+						$elm$core$Dict$balance,
+						nColor,
+						nKey,
+						nValue,
+						nLeft,
+						A3($elm$core$Dict$insertHelp, key, value, nRight));
+			}
+		}
+	});
+var $elm$core$Dict$insert = F3(
+	function (key, value, dict) {
+		var _v0 = A3($elm$core$Dict$insertHelp, key, value, dict);
+		if ((_v0.$ === 'RBNode_elm_builtin') && (_v0.a.$ === 'Red')) {
+			var _v1 = _v0.a;
+			var k = _v0.b;
+			var v = _v0.c;
+			var l = _v0.d;
+			var r = _v0.e;
+			return A5($elm$core$Dict$RBNode_elm_builtin, $elm$core$Dict$Black, k, v, l, r);
+		} else {
+			var x = _v0;
+			return x;
+		}
+	});
+var $elm$time$Time$addMySub = F2(
+	function (_v0, state) {
+		var interval = _v0.a;
+		var tagger = _v0.b;
+		var _v1 = A2($elm$core$Dict$get, interval, state);
+		if (_v1.$ === 'Nothing') {
+			return A3(
+				$elm$core$Dict$insert,
+				interval,
+				_List_fromArray(
+					[tagger]),
+				state);
+		} else {
+			var taggers = _v1.a;
+			return A3(
+				$elm$core$Dict$insert,
+				interval,
+				A2($elm$core$List$cons, tagger, taggers),
+				state);
+		}
+	});
+var $elm$core$Process$kill = _Scheduler_kill;
+var $elm$core$Dict$foldl = F3(
+	function (func, acc, dict) {
+		foldl:
+		while (true) {
+			if (dict.$ === 'RBEmpty_elm_builtin') {
+				return acc;
+			} else {
+				var key = dict.b;
+				var value = dict.c;
+				var left = dict.d;
+				var right = dict.e;
+				var $temp$func = func,
+					$temp$acc = A3(
+					func,
+					key,
+					value,
+					A3($elm$core$Dict$foldl, func, acc, left)),
+					$temp$dict = right;
+				func = $temp$func;
+				acc = $temp$acc;
+				dict = $temp$dict;
+				continue foldl;
+			}
+		}
+	});
+var $elm$core$Dict$merge = F6(
+	function (leftStep, bothStep, rightStep, leftDict, rightDict, initialResult) {
+		var stepState = F3(
+			function (rKey, rValue, _v0) {
+				stepState:
+				while (true) {
+					var list = _v0.a;
+					var result = _v0.b;
+					if (!list.b) {
+						return _Utils_Tuple2(
+							list,
+							A3(rightStep, rKey, rValue, result));
+					} else {
+						var _v2 = list.a;
+						var lKey = _v2.a;
+						var lValue = _v2.b;
+						var rest = list.b;
+						if (_Utils_cmp(lKey, rKey) < 0) {
+							var $temp$rKey = rKey,
+								$temp$rValue = rValue,
+								$temp$_v0 = _Utils_Tuple2(
+								rest,
+								A3(leftStep, lKey, lValue, result));
+							rKey = $temp$rKey;
+							rValue = $temp$rValue;
+							_v0 = $temp$_v0;
+							continue stepState;
+						} else {
+							if (_Utils_cmp(lKey, rKey) > 0) {
+								return _Utils_Tuple2(
+									list,
+									A3(rightStep, rKey, rValue, result));
+							} else {
+								return _Utils_Tuple2(
+									rest,
+									A4(bothStep, lKey, lValue, rValue, result));
+							}
+						}
+					}
+				}
+			});
+		var _v3 = A3(
+			$elm$core$Dict$foldl,
+			stepState,
+			_Utils_Tuple2(
+				$elm$core$Dict$toList(leftDict),
+				initialResult),
+			rightDict);
+		var leftovers = _v3.a;
+		var intermediateResult = _v3.b;
+		return A3(
+			$elm$core$List$foldl,
+			F2(
+				function (_v4, result) {
+					var k = _v4.a;
+					var v = _v4.b;
+					return A3(leftStep, k, v, result);
+				}),
+			intermediateResult,
+			leftovers);
+	});
+var $elm$core$Platform$sendToSelf = _Platform_sendToSelf;
 var $elm$time$Time$Name = function (a) {
 	return {$: 'Name', a: a};
 };
@@ -5278,651 +5488,314 @@ var $elm$time$Time$Zone = F2(
 		return {$: 'Zone', a: a, b: b};
 	});
 var $elm$time$Time$customZone = $elm$time$Time$Zone;
+var $elm$time$Time$setInterval = _Time_setInterval;
+var $elm$core$Process$spawn = _Scheduler_spawn;
+var $elm$time$Time$spawnHelp = F3(
+	function (router, intervals, processes) {
+		if (!intervals.b) {
+			return $elm$core$Task$succeed(processes);
+		} else {
+			var interval = intervals.a;
+			var rest = intervals.b;
+			var spawnTimer = $elm$core$Process$spawn(
+				A2(
+					$elm$time$Time$setInterval,
+					interval,
+					A2($elm$core$Platform$sendToSelf, router, interval)));
+			var spawnRest = function (id) {
+				return A3(
+					$elm$time$Time$spawnHelp,
+					router,
+					rest,
+					A3($elm$core$Dict$insert, interval, id, processes));
+			};
+			return A2($elm$core$Task$andThen, spawnRest, spawnTimer);
+		}
+	});
+var $elm$time$Time$onEffects = F3(
+	function (router, subs, _v0) {
+		var processes = _v0.processes;
+		var rightStep = F3(
+			function (_v6, id, _v7) {
+				var spawns = _v7.a;
+				var existing = _v7.b;
+				var kills = _v7.c;
+				return _Utils_Tuple3(
+					spawns,
+					existing,
+					A2(
+						$elm$core$Task$andThen,
+						function (_v5) {
+							return kills;
+						},
+						$elm$core$Process$kill(id)));
+			});
+		var newTaggers = A3($elm$core$List$foldl, $elm$time$Time$addMySub, $elm$core$Dict$empty, subs);
+		var leftStep = F3(
+			function (interval, taggers, _v4) {
+				var spawns = _v4.a;
+				var existing = _v4.b;
+				var kills = _v4.c;
+				return _Utils_Tuple3(
+					A2($elm$core$List$cons, interval, spawns),
+					existing,
+					kills);
+			});
+		var bothStep = F4(
+			function (interval, taggers, id, _v3) {
+				var spawns = _v3.a;
+				var existing = _v3.b;
+				var kills = _v3.c;
+				return _Utils_Tuple3(
+					spawns,
+					A3($elm$core$Dict$insert, interval, id, existing),
+					kills);
+			});
+		var _v1 = A6(
+			$elm$core$Dict$merge,
+			leftStep,
+			bothStep,
+			rightStep,
+			newTaggers,
+			processes,
+			_Utils_Tuple3(
+				_List_Nil,
+				$elm$core$Dict$empty,
+				$elm$core$Task$succeed(_Utils_Tuple0)));
+		var spawnList = _v1.a;
+		var existingDict = _v1.b;
+		var killTask = _v1.c;
+		return A2(
+			$elm$core$Task$andThen,
+			function (newProcesses) {
+				return $elm$core$Task$succeed(
+					A2($elm$time$Time$State, newTaggers, newProcesses));
+			},
+			A2(
+				$elm$core$Task$andThen,
+				function (_v2) {
+					return A3($elm$time$Time$spawnHelp, router, spawnList, existingDict);
+				},
+				killTask));
+	});
 var $elm$time$Time$Posix = function (a) {
 	return {$: 'Posix', a: a};
 };
 var $elm$time$Time$millisToPosix = $elm$time$Time$Posix;
 var $elm$time$Time$now = _Time_now($elm$time$Time$millisToPosix);
+var $elm$time$Time$onSelfMsg = F3(
+	function (router, interval, state) {
+		var _v0 = A2($elm$core$Dict$get, interval, state.taggers);
+		if (_v0.$ === 'Nothing') {
+			return $elm$core$Task$succeed(state);
+		} else {
+			var taggers = _v0.a;
+			var tellTaggers = function (time) {
+				return $elm$core$Task$sequence(
+					A2(
+						$elm$core$List$map,
+						function (tagger) {
+							return A2(
+								$elm$core$Platform$sendToApp,
+								router,
+								tagger(time));
+						},
+						taggers));
+			};
+			return A2(
+				$elm$core$Task$andThen,
+				function (_v1) {
+					return $elm$core$Task$succeed(state);
+				},
+				A2($elm$core$Task$andThen, tellTaggers, $elm$time$Time$now));
+		}
+	});
+var $elm$core$Basics$composeL = F3(
+	function (g, f, x) {
+		return g(
+			f(x));
+	});
+var $elm$time$Time$subMap = F2(
+	function (f, _v0) {
+		var interval = _v0.a;
+		var tagger = _v0.b;
+		return A2(
+			$elm$time$Time$Every,
+			interval,
+			A2($elm$core$Basics$composeL, f, tagger));
+	});
+_Platform_effectManagers['Time'] = _Platform_createManager($elm$time$Time$init, $elm$time$Time$onEffects, $elm$time$Time$onSelfMsg, 0, $elm$time$Time$subMap);
+var $elm$time$Time$subscription = _Platform_leaf('Time');
+var $elm$time$Time$every = F2(
+	function (interval, tagger) {
+		return $elm$time$Time$subscription(
+			A2($elm$time$Time$Every, interval, tagger));
+	});
+var $author$project$Main$subscriptions = function (_v0) {
+	return A2($elm$time$Time$every, 16, $author$project$Main$Tick);
+};
+var $author$project$Main$angle = 45;
+var $elm$core$Basics$cos = _Basics_cos;
+var $elm$core$Basics$pi = _Basics_pi;
+var $author$project$Main$degToRad = function (d) {
+	return (d * $elm$core$Basics$pi) / 180;
+};
+var $author$project$Main$g = 150;
+var $elm$core$Basics$ge = _Utils_ge;
 var $elm$time$Time$posixToMillis = function (_v0) {
 	var millis = _v0.a;
 	return millis;
 };
-var $elm$random$Random$init = A2(
-	$elm$core$Task$andThen,
-	function (time) {
-		return $elm$core$Task$succeed(
-			$elm$random$Random$initialSeed(
-				$elm$time$Time$posixToMillis(time)));
-	},
-	$elm$time$Time$now);
-var $elm$random$Random$step = F2(
-	function (_v0, seed) {
-		var generator = _v0.a;
-		return generator(seed);
-	});
-var $elm$random$Random$onEffects = F3(
-	function (router, commands, seed) {
-		if (!commands.b) {
-			return $elm$core$Task$succeed(seed);
-		} else {
-			var generator = commands.a.a;
-			var rest = commands.b;
-			var _v1 = A2($elm$random$Random$step, generator, seed);
-			var value = _v1.a;
-			var newSeed = _v1.b;
-			return A2(
-				$elm$core$Task$andThen,
-				function (_v2) {
-					return A3($elm$random$Random$onEffects, router, rest, newSeed);
-				},
-				A2($elm$core$Platform$sendToApp, router, value));
-		}
-	});
-var $elm$random$Random$onSelfMsg = F3(
-	function (_v0, _v1, seed) {
-		return $elm$core$Task$succeed(seed);
-	});
-var $elm$random$Random$Generator = function (a) {
-	return {$: 'Generator', a: a};
-};
-var $elm$random$Random$map = F2(
-	function (func, _v0) {
-		var genA = _v0.a;
-		return $elm$random$Random$Generator(
-			function (seed0) {
-				var _v1 = genA(seed0);
-				var a = _v1.a;
-				var seed1 = _v1.b;
-				return _Utils_Tuple2(
-					func(a),
-					seed1);
-			});
-	});
-var $elm$random$Random$cmdMap = F2(
-	function (func, _v0) {
-		var generator = _v0.a;
-		return $elm$random$Random$Generate(
-			A2($elm$random$Random$map, func, generator));
-	});
-_Platform_effectManagers['Random'] = _Platform_createManager($elm$random$Random$init, $elm$random$Random$onEffects, $elm$random$Random$onSelfMsg, $elm$random$Random$cmdMap);
-var $elm$random$Random$command = _Platform_leaf('Random');
-var $elm$random$Random$generate = F2(
-	function (tagger, generator) {
-		return $elm$random$Random$command(
-			$elm$random$Random$Generate(
-				A2($elm$random$Random$map, tagger, generator)));
-	});
-var $elm$core$Basics$negate = function (n) {
-	return -n;
-};
-var $elm$core$Basics$abs = function (n) {
-	return (n < 0) ? (-n) : n;
-};
-var $elm$core$Bitwise$and = _Bitwise_and;
-var $elm$core$Bitwise$xor = _Bitwise_xor;
-var $elm$random$Random$peel = function (_v0) {
-	var state = _v0.a;
-	var word = (state ^ (state >>> ((state >>> 28) + 4))) * 277803737;
-	return ((word >>> 22) ^ word) >>> 0;
-};
-var $elm$random$Random$float = F2(
-	function (a, b) {
-		return $elm$random$Random$Generator(
-			function (seed0) {
-				var seed1 = $elm$random$Random$next(seed0);
-				var range = $elm$core$Basics$abs(b - a);
-				var n1 = $elm$random$Random$peel(seed1);
-				var n0 = $elm$random$Random$peel(seed0);
-				var lo = (134217727 & n1) * 1.0;
-				var hi = (67108863 & n0) * 1.0;
-				var val = ((hi * 134217728.0) + lo) / 9007199254740992.0;
-				var scaled = (val * range) + a;
-				return _Utils_Tuple2(
-					scaled,
-					$elm$random$Random$next(seed1));
-			});
-	});
-var $elm$random$Random$map3 = F4(
-	function (func, _v0, _v1, _v2) {
-		var genA = _v0.a;
-		var genB = _v1.a;
-		var genC = _v2.a;
-		return $elm$random$Random$Generator(
-			function (seed0) {
-				var _v3 = genA(seed0);
-				var a = _v3.a;
-				var seed1 = _v3.b;
-				var _v4 = genB(seed1);
-				var b = _v4.a;
-				var seed2 = _v4.b;
-				var _v5 = genC(seed2);
-				var c = _v5.a;
-				var seed3 = _v5.b;
-				return _Utils_Tuple2(
-					A3(func, a, b, c),
-					seed3);
-			});
-	});
-var $author$project$Main$goalGenerator = A4(
-	$elm$random$Random$map3,
-	F3(
-		function (a, b, c) {
-			return _Utils_Tuple3(a, b, c);
-		}),
-	A2($elm$random$Random$float, -2, 2),
-	A2($elm$random$Random$float, -5, 5),
-	A2($elm$random$Random$float, -5, 5));
-var $author$project$Main$generateNewGoal = function (seed) {
-	return A2($elm$random$Random$generate, $author$project$Main$SetNewGoal, $author$project$Main$goalGenerator);
-};
-var $author$project$Main$initialModel = function (flags) {
-	var seed = $elm$random$Random$initialSeed(flags);
-	var initial = {currentA: 1, currentB: 0, currentC: 0, goalA: 1, goalB: 0, goalC: 0, seed: seed};
-	return _Utils_Tuple2(
-		initial,
-		$author$project$Main$generateNewGoal(seed));
-};
-var $elm$json$Json$Decode$int = _Json_decodeInt;
-var $elm$core$Platform$Sub$batch = _Platform_batch;
-var $elm$core$Platform$Sub$none = $elm$core$Platform$Sub$batch(_List_Nil);
-var $elm$random$Random$constant = function (value) {
-	return $elm$random$Random$Generator(
-		function (seed) {
-			return _Utils_Tuple2(value, seed);
-		});
-};
-var $elm$core$Platform$Cmd$batch = _Platform_batch;
-var $elm$core$Platform$Cmd$none = $elm$core$Platform$Cmd$batch(_List_Nil);
-var $elm$core$String$toFloat = _String_toFloat;
-var $elm$core$Maybe$withDefault = F2(
-	function (_default, maybe) {
-		if (maybe.$ === 'Just') {
-			var value = maybe.a;
-			return value;
-		} else {
-			return _default;
-		}
-	});
+var $elm$core$Basics$pow = _Basics_pow;
+var $elm$core$Basics$sin = _Basics_sin;
+var $author$project$Main$v0 = 200;
+var $author$project$Main$canvasHeight = 400;
+var $author$project$Main$y0 = $author$project$Main$canvasHeight - 50;
 var $author$project$Main$update = F2(
 	function (msg, model) {
-		switch (msg.$) {
-			case 'UpdateA':
-				var strValue = msg.a;
-				return _Utils_Tuple2(
-					_Utils_update(
-						model,
-						{
-							currentA: A2(
-								$elm$core$Maybe$withDefault,
-								model.currentA,
-								$elm$core$String$toFloat(strValue))
-						}),
-					$elm$core$Platform$Cmd$none);
-			case 'UpdateB':
-				var strValue = msg.a;
-				return _Utils_Tuple2(
-					_Utils_update(
-						model,
-						{
-							currentB: A2(
-								$elm$core$Maybe$withDefault,
-								model.currentB,
-								$elm$core$String$toFloat(strValue))
-						}),
-					$elm$core$Platform$Cmd$none);
-			case 'UpdateC':
-				var strValue = msg.a;
-				return _Utils_Tuple2(
-					_Utils_update(
-						model,
-						{
-							currentC: A2(
-								$elm$core$Maybe$withDefault,
-								model.currentC,
-								$elm$core$String$toFloat(strValue))
-						}),
-					$elm$core$Platform$Cmd$none);
-			case 'NewGoal':
-				var _v1 = A2(
-					$elm$random$Random$step,
-					$elm$random$Random$constant(0),
-					model.seed);
-				var newSeed = _v1.b;
-				return _Utils_Tuple2(
-					_Utils_update(
-						model,
-						{seed: newSeed}),
-					$author$project$Main$generateNewGoal(newSeed));
-			default:
-				var _v2 = msg.a;
-				var a = _v2.a;
-				var b = _v2.b;
-				var c = _v2.c;
-				return _Utils_Tuple2(
-					_Utils_update(
-						model,
-						{goalA: a, goalB: b, goalC: c}),
-					$elm$core$Platform$Cmd$none);
-		}
+		var t = msg.a;
+		var vy = $author$project$Main$v0 * $elm$core$Basics$sin(
+			$author$project$Main$degToRad($author$project$Main$angle));
+		var vx = $author$project$Main$v0 * $elm$core$Basics$cos(
+			$author$project$Main$degToRad($author$project$Main$angle));
+		var seconds = $elm$time$Time$posixToMillis(t) / 1000;
+		var yPos = $author$project$Main$y0 - ((vy * seconds) - ((0.5 * $author$project$Main$g) * A2($elm$core$Basics$pow, seconds, 2)));
+		return (_Utils_cmp(yPos, $author$project$Main$y0) > -1) ? _Utils_Tuple2(
+			_Utils_update(
+				model,
+				{time: 0}),
+			$elm$core$Platform$Cmd$none) : _Utils_Tuple2(
+			_Utils_update(
+				model,
+				{time: seconds}),
+			$elm$core$Platform$Cmd$none);
 	});
-var $author$project$Main$NewGoal = {$: 'NewGoal'};
-var $elm$html$Html$button = _VirtualDom_node('button');
-var $elm$json$Json$Encode$string = _Json_wrap;
-var $elm$html$Html$Attributes$stringProperty = F2(
-	function (key, string) {
-		return A2(
-			_VirtualDom_property,
-			key,
-			$elm$json$Json$Encode$string(string));
-	});
-var $elm$html$Html$Attributes$class = $elm$html$Html$Attributes$stringProperty('className');
-var $elm$html$Html$div = _VirtualDom_node('div');
-var $elm$html$Html$h1 = _VirtualDom_node('h1');
-var $elm$html$Html$h2 = _VirtualDom_node('h2');
-var $elm$html$Html$Attributes$id = $elm$html$Html$Attributes$stringProperty('id');
-var $elm$virtual_dom$VirtualDom$Normal = function (a) {
-	return {$: 'Normal', a: a};
-};
-var $elm$virtual_dom$VirtualDom$on = _VirtualDom_on;
-var $elm$html$Html$Events$on = F2(
-	function (event, decoder) {
-		return A2(
-			$elm$virtual_dom$VirtualDom$on,
-			event,
-			$elm$virtual_dom$VirtualDom$Normal(decoder));
-	});
-var $elm$html$Html$Events$onClick = function (msg) {
-	return A2(
-		$elm$html$Html$Events$on,
-		'click',
-		$elm$json$Json$Decode$succeed(msg));
-};
-var $elm$virtual_dom$VirtualDom$text = _VirtualDom_text;
-var $elm$html$Html$text = $elm$virtual_dom$VirtualDom$text;
-var $author$project$Main$UpdateA = function (a) {
-	return {$: 'UpdateA', a: a};
-};
-var $author$project$Main$UpdateB = function (a) {
-	return {$: 'UpdateB', a: a};
-};
-var $author$project$Main$UpdateC = function (a) {
-	return {$: 'UpdateC', a: a};
-};
-var $elm$core$String$fromFloat = _String_fromNumber;
-var $elm$html$Html$input = _VirtualDom_node('input');
-var $elm$html$Html$label = _VirtualDom_node('label');
-var $elm$html$Html$Attributes$max = $elm$html$Html$Attributes$stringProperty('max');
-var $elm$html$Html$Attributes$min = $elm$html$Html$Attributes$stringProperty('min');
-var $elm$html$Html$Events$alwaysStop = function (x) {
-	return _Utils_Tuple2(x, true);
-};
-var $elm$virtual_dom$VirtualDom$MayStopPropagation = function (a) {
-	return {$: 'MayStopPropagation', a: a};
-};
-var $elm$html$Html$Events$stopPropagationOn = F2(
-	function (event, decoder) {
-		return A2(
-			$elm$virtual_dom$VirtualDom$on,
-			event,
-			$elm$virtual_dom$VirtualDom$MayStopPropagation(decoder));
-	});
-var $elm$json$Json$Decode$field = _Json_decodeField;
-var $elm$json$Json$Decode$at = F2(
-	function (fields, decoder) {
-		return A3($elm$core$List$foldr, $elm$json$Json$Decode$field, decoder, fields);
-	});
-var $elm$json$Json$Decode$string = _Json_decodeString;
-var $elm$html$Html$Events$targetValue = A2(
-	$elm$json$Json$Decode$at,
-	_List_fromArray(
-		['target', 'value']),
-	$elm$json$Json$Decode$string);
-var $elm$html$Html$Events$onInput = function (tagger) {
-	return A2(
-		$elm$html$Html$Events$stopPropagationOn,
-		'input',
-		A2(
-			$elm$json$Json$Decode$map,
-			$elm$html$Html$Events$alwaysStop,
-			A2($elm$json$Json$Decode$map, tagger, $elm$html$Html$Events$targetValue)));
-};
-var $elm$core$Basics$pow = _Basics_pow;
-var $elm$core$Basics$round = _Basics_round;
-var $author$project$Main$roundTo = F2(
-	function (places, n) {
-		var multiplier = A2($elm$core$Basics$pow, 10, places);
-		return $elm$core$Basics$round(n * multiplier) / multiplier;
-	});
-var $elm$html$Html$span = _VirtualDom_node('span');
-var $elm$html$Html$Attributes$step = function (n) {
-	return A2($elm$html$Html$Attributes$stringProperty, 'step', n);
-};
-var $elm$html$Html$Attributes$type_ = $elm$html$Html$Attributes$stringProperty('type');
-var $elm$html$Html$Attributes$value = $elm$html$Html$Attributes$stringProperty('value');
-var $author$project$Main$viewControls = function (model) {
-	var viewSlider = F3(
-		function (config, currentValue, toMsg) {
-			return _List_fromArray(
-				[
-					A2(
-					$elm$html$Html$label,
-					_List_Nil,
-					_List_fromArray(
-						[
-							$elm$html$Html$text(config.name)
-						])),
-					A2(
-					$elm$html$Html$input,
-					_List_fromArray(
-						[
-							$elm$html$Html$Attributes$type_('range'),
-							$elm$html$Html$Attributes$min(
-							$elm$core$String$fromFloat(config.min)),
-							$elm$html$Html$Attributes$max(
-							$elm$core$String$fromFloat(config.max)),
-							$elm$html$Html$Attributes$step(
-							$elm$core$String$fromFloat(config.step)),
-							$elm$html$Html$Attributes$value(
-							$elm$core$String$fromFloat(currentValue)),
-							$elm$html$Html$Events$onInput(toMsg)
-						]),
-					_List_Nil),
-					A2(
-					$elm$html$Html$span,
-					_List_fromArray(
-						[
-							$elm$html$Html$Attributes$class('value-display')
-						]),
-					_List_fromArray(
-						[
-							$elm$html$Html$text(
-							$elm$core$String$fromFloat(
-								A2($author$project$Main$roundTo, 2, currentValue)))
-						]))
-				]);
-		});
-	return _Utils_ap(
-		A3(
-			viewSlider,
-			{max: 2, min: -2, name: 'a', step: 0.1},
-			model.currentA,
-			$author$project$Main$UpdateA),
-		_Utils_ap(
-			A3(
-				viewSlider,
-				{max: 5, min: -5, name: 'b', step: 0.25},
-				model.currentB,
-				$author$project$Main$UpdateB),
-			A3(
-				viewSlider,
-				{max: 5, min: -5, name: 'c', step: 0.25},
-				model.currentC,
-				$author$project$Main$UpdateC)));
-};
-var $elm$core$Basics$ge = _Utils_ge;
-var $author$project$Main$viewFeedback = function (model) {
-	var showSign = function (n) {
-		return (n >= 0) ? ('+ ' + $elm$core$String$fromFloat(
-			A2(
-				$author$project$Main$roundTo,
-				2,
-				$elm$core$Basics$abs(n)))) : ('- ' + $elm$core$String$fromFloat(
-			A2(
-				$author$project$Main$roundTo,
-				2,
-				$elm$core$Basics$abs(n))));
-	};
-	var isMatch = _Utils_eq(
-		A2($author$project$Main$roundTo, 2, model.currentA),
-		A2($author$project$Main$roundTo, 2, model.goalA)) && (_Utils_eq(
-		A2($author$project$Main$roundTo, 2, model.currentB),
-		A2($author$project$Main$roundTo, 2, model.goalB)) && _Utils_eq(
-		A2($author$project$Main$roundTo, 2, model.currentC),
-		A2($author$project$Main$roundTo, 2, model.goalC)));
-	return A2(
-		$elm$html$Html$div,
-		_List_fromArray(
-			[
-				$elm$html$Html$Attributes$class('feedback')
-			]),
-		_List_fromArray(
-			[
-				A2(
-				$elm$html$Html$div,
-				_List_Nil,
-				_List_fromArray(
-					[
-						$elm$html$Html$text('Your equation: '),
-						A2(
-						$elm$html$Html$span,
-						_List_fromArray(
-							[
-								$elm$html$Html$Attributes$class('equation')
-							]),
-						_List_fromArray(
-							[
-								$elm$html$Html$text(
-								'y = ' + ($elm$core$String$fromFloat(
-									A2($author$project$Main$roundTo, 2, model.currentA)) + ('x² ' + (showSign(model.currentB) + ('x ' + showSign(model.currentC))))))
-							]))
-					])),
-				isMatch ? A2(
-				$elm$html$Html$div,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$class('feedback success')
-					]),
-				_List_fromArray(
-					[
-						$elm$html$Html$text('🎉 Success! You matched the parabola! 🎉')
-					])) : A2($elm$html$Html$div, _List_Nil, _List_Nil)
-			]));
-};
-var $author$project$Main$canvasHeight = 400;
 var $author$project$Main$canvasWidth = 600;
-var $elm$svg$Svg$Attributes$d = _VirtualDom_attribute('d');
-var $elm$svg$Svg$Attributes$fill = _VirtualDom_attribute('fill');
 var $elm$svg$Svg$trustedNode = _VirtualDom_nodeNS('http://www.w3.org/2000/svg');
+var $elm$svg$Svg$circle = $elm$svg$Svg$trustedNode('circle');
+var $elm$svg$Svg$Attributes$cx = _VirtualDom_attribute('cx');
+var $elm$svg$Svg$Attributes$cy = _VirtualDom_attribute('cy');
+var $elm$html$Html$div = _VirtualDom_node('div');
+var $elm$svg$Svg$Attributes$fill = _VirtualDom_attribute('fill');
+var $elm$core$String$fromFloat = _String_fromNumber;
+var $elm$svg$Svg$Attributes$height = _VirtualDom_attribute('height');
 var $elm$svg$Svg$line = $elm$svg$Svg$trustedNode('line');
-var $author$project$Main$xMax = 10;
-var $author$project$Main$xMin = -10;
-var $author$project$Main$yMax = 10;
-var $author$project$Main$yMin = -10;
-var $author$project$Main$mapCoords = F2(
-	function (x, y) {
-		var y_ = $author$project$Main$canvasHeight - (((y - $author$project$Main$yMin) / ($author$project$Main$yMax - $author$project$Main$yMin)) * $author$project$Main$canvasHeight);
-		var x_ = ((x - $author$project$Main$xMin) / ($author$project$Main$xMax - $author$project$Main$xMin)) * $author$project$Main$canvasWidth;
-		return _Utils_Tuple2(x_, y_);
-	});
-var $author$project$Main$parabolaToPathString = F3(
-	function (a, b, c) {
-		var yFunc = function (x) {
-			return ((a * A2($elm$core$Basics$pow, x, 2)) + (b * x)) + c;
-		};
-		var points = A2(
-			$elm$core$List$map,
-			function (px) {
-				var graphX = ((px / $author$project$Main$canvasWidth) * ($author$project$Main$xMax - $author$project$Main$xMin)) + $author$project$Main$xMin;
-				var graphY = yFunc(graphX);
-				return A2($author$project$Main$mapCoords, graphX, graphY);
-			},
-			A2(
-				$elm$core$List$range,
-				0,
-				$elm$core$Basics$round($author$project$Main$canvasWidth)));
-		if (!points.b) {
-			return '';
-		} else {
-			var _v1 = points.a;
-			var firstX = _v1.a;
-			var firstY = _v1.b;
-			var rest = points.b;
-			return 'M ' + ($elm$core$String$fromFloat(firstX) + (' ' + ($elm$core$String$fromFloat(firstY) + (' ' + A2(
-				$elm$core$String$join,
-				' ',
-				A2(
-					$elm$core$List$map,
-					function (_v2) {
-						var x = _v2.a;
-						var y = _v2.b;
-						return 'L ' + ($elm$core$String$fromFloat(x) + (' ' + $elm$core$String$fromFloat(y)));
-					},
-					rest))))));
-		}
-	});
-var $elm$svg$Svg$path = $elm$svg$Svg$trustedNode('path');
-var $elm$svg$Svg$Attributes$preserveAspectRatio = _VirtualDom_attribute('preserveAspectRatio');
+var $elm$svg$Svg$Attributes$points = _VirtualDom_attribute('points');
+var $elm$svg$Svg$polyline = $elm$svg$Svg$trustedNode('polyline');
+var $elm$svg$Svg$Attributes$r = _VirtualDom_attribute('r');
+var $elm$core$Basics$round = _Basics_round;
 var $elm$svg$Svg$Attributes$stroke = _VirtualDom_attribute('stroke');
-var $elm$svg$Svg$Attributes$strokeDasharray = _VirtualDom_attribute('stroke-dasharray');
-var $elm$svg$Svg$Attributes$strokeLinecap = _VirtualDom_attribute('stroke-linecap');
 var $elm$svg$Svg$Attributes$strokeWidth = _VirtualDom_attribute('stroke-width');
+var $elm$svg$Svg$Attributes$style = _VirtualDom_attribute('style');
 var $elm$svg$Svg$svg = $elm$svg$Svg$trustedNode('svg');
 var $elm$svg$Svg$Attributes$viewBox = _VirtualDom_attribute('viewBox');
 var $elm$svg$Svg$Attributes$width = _VirtualDom_attribute('width');
+var $author$project$Main$x0 = 50;
 var $elm$svg$Svg$Attributes$x1 = _VirtualDom_attribute('x1');
 var $elm$svg$Svg$Attributes$x2 = _VirtualDom_attribute('x2');
 var $elm$svg$Svg$Attributes$y1 = _VirtualDom_attribute('y1');
 var $elm$svg$Svg$Attributes$y2 = _VirtualDom_attribute('y2');
-var $author$project$Main$viewGraph = function (model) {
-	var _v0 = A2($author$project$Main$mapCoords, 0, 0);
-	var originX = _v0.a;
-	var originY = _v0.b;
-	return A2(
-		$elm$svg$Svg$svg,
-		_List_fromArray(
-			[
-				$elm$svg$Svg$Attributes$viewBox(
-				'0 0 ' + ($elm$core$String$fromFloat($author$project$Main$canvasWidth) + (' ' + $elm$core$String$fromFloat($author$project$Main$canvasHeight)))),
-				$elm$svg$Svg$Attributes$width('100%'),
-				$elm$svg$Svg$Attributes$preserveAspectRatio('xMidYMid meet')
-			]),
-		_List_fromArray(
-			[
-				A2(
-				$elm$svg$Svg$line,
-				_List_fromArray(
-					[
-						$elm$svg$Svg$Attributes$x1('0'),
-						$elm$svg$Svg$Attributes$y1(
-						$elm$core$String$fromFloat(originY)),
-						$elm$svg$Svg$Attributes$x2(
-						$elm$core$String$fromFloat($author$project$Main$canvasWidth)),
-						$elm$svg$Svg$Attributes$y2(
-						$elm$core$String$fromFloat(originY)),
-						$elm$svg$Svg$Attributes$stroke('#cccccc'),
-						$elm$svg$Svg$Attributes$strokeWidth('2')
-					]),
-				_List_Nil),
-				A2(
-				$elm$svg$Svg$line,
-				_List_fromArray(
-					[
-						$elm$svg$Svg$Attributes$x1(
-						$elm$core$String$fromFloat(originX)),
-						$elm$svg$Svg$Attributes$y1('0'),
-						$elm$svg$Svg$Attributes$x2(
-						$elm$core$String$fromFloat(originX)),
-						$elm$svg$Svg$Attributes$y2(
-						$elm$core$String$fromFloat($author$project$Main$canvasHeight)),
-						$elm$svg$Svg$Attributes$stroke('#cccccc'),
-						$elm$svg$Svg$Attributes$strokeWidth('2')
-					]),
-				_List_Nil),
-				A2(
-				$elm$svg$Svg$path,
-				_List_fromArray(
-					[
-						$elm$svg$Svg$Attributes$d(
-						A3($author$project$Main$parabolaToPathString, model.goalA, model.goalB, model.goalC)),
-						$elm$svg$Svg$Attributes$fill('none'),
-						$elm$svg$Svg$Attributes$stroke('grey'),
-						$elm$svg$Svg$Attributes$strokeWidth('3'),
-						$elm$svg$Svg$Attributes$strokeDasharray('8 8')
-					]),
-				_List_Nil),
-				A2(
-				$elm$svg$Svg$path,
-				_List_fromArray(
-					[
-						$elm$svg$Svg$Attributes$d(
-						A3($author$project$Main$parabolaToPathString, model.currentA, model.currentB, model.currentC)),
-						$elm$svg$Svg$Attributes$fill('none'),
-						$elm$svg$Svg$Attributes$stroke('#3f51b5'),
-						$elm$svg$Svg$Attributes$strokeWidth('4'),
-						$elm$svg$Svg$Attributes$strokeLinecap('round')
-					]),
-				_List_Nil)
-			]));
-};
 var $author$project$Main$view = function (model) {
+	var vy = $author$project$Main$v0 * $elm$core$Basics$sin(
+		$author$project$Main$degToRad($author$project$Main$angle));
+	var vx = $author$project$Main$v0 * $elm$core$Basics$cos(
+		$author$project$Main$degToRad($author$project$Main$angle));
+	var t = model.time;
+	var x = $author$project$Main$x0 + (vx * t);
+	var y = $author$project$Main$y0 - ((vy * t) - ((0.5 * $author$project$Main$g) * A2($elm$core$Basics$pow, t, 2)));
+	var pointsString = function (pts) {
+		return A2(
+			$elm$core$String$join,
+			' ',
+			A2(
+				$elm$core$List$map,
+				function (_v0) {
+					var px = _v0.a;
+					var py = _v0.b;
+					return $elm$core$String$fromFloat(px) + (',' + $elm$core$String$fromFloat(py));
+				},
+				pts));
+	};
+	var points = A2(
+		$elm$core$List$map,
+		function (px) {
+			var pxFloat = px;
+			var t_prime = (pxFloat - $author$project$Main$x0) / vx;
+			var py = $author$project$Main$y0 - ((vy * t_prime) - ((0.5 * $author$project$Main$g) * A2($elm$core$Basics$pow, t_prime, 2)));
+			return _Utils_Tuple2(pxFloat, py);
+		},
+		A2(
+			$elm$core$List$range,
+			0,
+			$elm$core$Basics$round(x)));
 	return A2(
 		$elm$html$Html$div,
-		_List_fromArray(
-			[
-				$elm$html$Html$Attributes$id('app-container')
-			]),
+		_List_Nil,
 		_List_fromArray(
 			[
 				A2(
-				$elm$html$Html$h1,
-				_List_Nil,
+				$elm$svg$Svg$svg,
 				_List_fromArray(
 					[
-						$elm$html$Html$text('Parabola Creator Quiz')
-					])),
-				A2(
-				$elm$html$Html$h2,
-				_List_Nil,
-				_List_fromArray(
-					[
-						$elm$html$Html$text('Match the Goal Parabola!')
-					])),
-				A2(
-				$elm$html$Html$div,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$class('controls')
+						$elm$svg$Svg$Attributes$width(
+						$elm$core$String$fromFloat($author$project$Main$canvasWidth)),
+						$elm$svg$Svg$Attributes$height(
+						$elm$core$String$fromFloat($author$project$Main$canvasHeight)),
+						$elm$svg$Svg$Attributes$viewBox(
+						'0 0 ' + ($elm$core$String$fromFloat($author$project$Main$canvasWidth) + (' ' + $elm$core$String$fromFloat($author$project$Main$canvasHeight)))),
+						$elm$svg$Svg$Attributes$style('background:#f4f8fe')
 					]),
-				$author$project$Main$viewControls(model)),
-				A2(
-				$elm$html$Html$div,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$class('graph-container')
-					]),
-				_List_fromArray(
-					[
-						$author$project$Main$viewGraph(model)
-					])),
-				A2(
-				$elm$html$Html$div,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$class('button-container')
-					]),
-				_List_fromArray(
-					[
-						A2(
-						$elm$html$Html$button,
+				_Utils_ap(
+					_List_fromArray(
+						[
+							A2(
+							$elm$svg$Svg$line,
+							_List_fromArray(
+								[
+									$elm$svg$Svg$Attributes$x1('0'),
+									$elm$svg$Svg$Attributes$y1(
+									$elm$core$String$fromFloat($author$project$Main$canvasHeight)),
+									$elm$svg$Svg$Attributes$x2(
+									$elm$core$String$fromFloat($author$project$Main$canvasWidth)),
+									$elm$svg$Svg$Attributes$y2(
+									$elm$core$String$fromFloat($author$project$Main$canvasHeight)),
+									$elm$svg$Svg$Attributes$stroke('#555'),
+									$elm$svg$Svg$Attributes$strokeWidth('2')
+								]),
+							_List_Nil)
+						]),
+					_Utils_ap(
 						_List_fromArray(
 							[
-								$elm$html$Html$Events$onClick($author$project$Main$NewGoal)
+								A2(
+								$elm$svg$Svg$polyline,
+								_List_fromArray(
+									[
+										$elm$svg$Svg$Attributes$fill('none'),
+										$elm$svg$Svg$Attributes$stroke('#3f51b5'),
+										$elm$svg$Svg$Attributes$strokeWidth('2'),
+										$elm$svg$Svg$Attributes$points(
+										pointsString(points))
+									]),
+								_List_Nil)
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text('New Goal')
-							]))
-					])),
-				$author$project$Main$viewFeedback(model)
+								A2(
+								$elm$svg$Svg$circle,
+								_List_fromArray(
+									[
+										$elm$svg$Svg$Attributes$cx(
+										$elm$core$String$fromFloat(x)),
+										$elm$svg$Svg$Attributes$cy(
+										$elm$core$String$fromFloat(y)),
+										$elm$svg$Svg$Attributes$r('10'),
+										$elm$svg$Svg$Attributes$fill('#d32f2f')
+									]),
+								_List_Nil)
+							]))))
 			]));
 };
 var $author$project$Main$main = $elm$browser$Browser$element(
-	{
-		init: $author$project$Main$initialModel,
-		subscriptions: function (_v0) {
-			return $elm$core$Platform$Sub$none;
-		},
-		update: $author$project$Main$update,
-		view: $author$project$Main$view
-	});
+	{init: $author$project$Main$initialModel, subscriptions: $author$project$Main$subscriptions, update: $author$project$Main$update, view: $author$project$Main$view});
 _Platform_export({'Main':{'init':$author$project$Main$main($elm$json$Json$Decode$int)(0)}});}(this));

@@ -1,19 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Parabola Creator Quiz</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <title>Projectile App</title>
+  <style>
+    body { 
+      margin: 0; 
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 20px;
+      background-color: #f0f0f0;
+    }
+    /* This rule ensures the container is tall enough for the controls and canvas */
+    #root {
+      min-height: 700px; 
+    }
+  </style>
 </head>
 <body>
-    <div id="app"></div>
-    <script src="main.js"></script>
-    <script>
-        var app = Elm.Main.init({
-            node: document.getElementById('app'),
-            flags: new Date().getTime()
+  <div id="root"></div>
+
+  <!-- The "defer" attribute ensures this script executes after the document is parsed -->
+  <script src="projectile.js" defer></script>
+
+  <script>
+    // This event listener waits for the entire page content to load,
+    // including the deferred projectile.js script, before running the initialization code.
+    window.addEventListener('DOMContentLoaded', (event) => {
+      // A check to make sure the Elm object is available before we try to use it.
+      if (typeof Elm !== 'undefined' && Elm.Projectile) {
+        var app = Elm.Projectile.init({
+          node: document.getElementById('root')
         });
-    </script>
+      } else {
+        // Display a helpful error message if the script still fails to load.
+        console.error('Elm or Elm.Projectile is not defined. Check if projectile.js loaded correctly.');
+        document.getElementById('root').innerHTML = '<p style="color: red; text-align: center;">Error: Could not load the application. Make sure projectile.js is in the same folder as this HTML file and check the browser console for more details.</p>';
+      }
+    });
+  </script>
 </body>
 </html>
